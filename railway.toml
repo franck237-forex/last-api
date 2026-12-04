@@ -1,0 +1,40 @@
+# ===========================================================
+#  Railway configuration — Backend To-Do App
+#  Ce fichier est lu par Railway lors du déploiement.
+#  Déploye le backend (dossier backend/) automatiquement.
+# ===========================================================
+
+[build]
+  # Code à déployer = le dossier backend/
+  root = "backend"
+  # Installation des dépendances
+  command = "npm install"
+
+[run]
+  # Commande de lancement du backend
+  command = "npm start"
+  # Port où le backend écoute
+  port = 5000
+
+# ===========================================================
+#  Variables d'environnement
+#  (Ces valeurs peuvent aussi être saisies dans l'interface
+#   Railway — Settings → Variables. Les 2 sensitives sont
+#   à remplir dans l'interface pour plus de sécurité.)
+# ===========================================================
+[env]
+  PORT = "5000"
+  JWT_EXPIRES_IN = "7d"
+  EMAIL_PROVIDER = "gmail"
+  GMAIL_USER = "arthurhacker90@gmail.com"
+  GMAIL_APP_PASSWORD = "gthw brom guwz gfiw"
+  MAIL_FROM = "To-Do App <arthurhacker90@gmail.com>"
+  ADMIN_EMAIL = "admin@todo-app.com"
+
+  # ⚠️ À remplir dans l'interface Railway (Settings → Variables) :
+  # MONGO_URI : ton URI Atlas complet
+  # JWT_SECRET : un secret long
+  # CLIENT_URL : URL du frontend (Vercel)
+  MONGO_URI = ""
+  JWT_SECRET = ""
+  CLIENT_URL = ""
