@@ -33,14 +33,20 @@ const getSmtpTransporter = () => {
 
     _transporter = nodemailer.createTransport({
         host: 'smtp.gmail.com',
-        port: 465,
-        secure: true,
+        port: 587,
+        secure: false,
+        requireTLS: true,
+        // Force IPv4 : sur les plateformes cloud (Railway/Render), l'IPv6
+        // est souvent bloqué et cause des « connection timeout ».
+        family: 4,
         auth: { user, pass },
         // Timeouts longs : Gmail peut etre lent, eviter les timeouts prematurés
         // (un timeout ici peut arriver APRES que l'email a deja été envoyé)
         connectionTimeout: 60000,
         greetingTimeout: 30000,
         socketTimeout: 60000,
+        // Relance une connexion propre en cas d'échec
+        pool: false,
     });
     return _transporter;
 };
